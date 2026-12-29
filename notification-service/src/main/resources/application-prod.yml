@@ -1,0 +1,3 @@
+services:
+  accounts:
+    base-url: http://account-service:8080

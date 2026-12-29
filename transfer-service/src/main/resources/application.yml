@@ -1,0 +1,25 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: transfer-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/transfer
+    username: transfer
+    password: test-password-123
+  kafka:
+    bootstrap-servers: localhost:9092
+
+clients:
+  account:
+    url: http://localhost:8082
+    token: test-token-123
+  statement:
+    url: http://localhost:8099
+
+topics:
+  transfer-completed: transfer.completed
+
+transfer:
+  daily-limit: 5000

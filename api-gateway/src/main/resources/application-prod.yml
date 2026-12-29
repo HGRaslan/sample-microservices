@@ -1,0 +1,5 @@
+services:
+  transfer:
+    url: http://transfer-service:8080
+  account:
+    url: http://account-service:8080

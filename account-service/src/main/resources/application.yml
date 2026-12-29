@@ -1,0 +1,16 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: account-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/account
+    username: account
+    password: test-password-123
+
+messaging:
+  exchange: bank.events
+
+security:
+  service-token: test-token-123

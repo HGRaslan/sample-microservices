@@ -1,0 +1,18 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: notification-service
+  kafka:
+    bootstrap-servers: localhost:9092
+
+topics:
+  transfers: transfer.completed
+
+messaging:
+  exchange: bank.events
+
+services:
+  accounts:
+    base-url: http://localhost:8082

@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: transfers
+              uri: ${services.transfer.url}
+              predicates:
+                - Path=/mobile/api/v1/transfers/**
+              filters:
+                - StripPrefix=1
+            - id: accounts
+              uri: ${services.account.url}
+              predicates:
+                - Path=/bank/accounts/**
+                - Method=GET
+              filters:
+                - RewritePath=/bank/(?<rest>.*), /api/v1/$\{rest}
+
+services:
+  transfer:
+    url: http://localhost:8081
+  account:
+    url: http://localhost:8082

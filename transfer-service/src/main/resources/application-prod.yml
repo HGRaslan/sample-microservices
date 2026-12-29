@@ -1,0 +1,5 @@
+clients:
+  account:
+    url: http://account-service:8080
+  statement:
+    url: http://statement-service:8080
